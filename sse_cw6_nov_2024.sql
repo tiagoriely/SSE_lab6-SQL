@@ -1,5 +1,8 @@
 -- Q1 returns (country,capital,population)
-
+SELECT country.name, country.capital, country.population
+FROM country
+WHERE country.population > 100000000
+ORDER BY country.population DESC
 ;
 
 -- Q2 returns (continent,country)
