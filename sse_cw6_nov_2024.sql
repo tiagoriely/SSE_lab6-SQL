@@ -20,6 +20,7 @@ JOIN country
 ON is_member.country = country.code
 JOIN organization
 ON is_member.organization = organization.abbreviation
+WHERE type ='member'
 ORDER BY organization.name, country.name
 ;
 
