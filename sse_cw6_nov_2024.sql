@@ -6,11 +6,21 @@ ORDER BY country.population DESC
 ;
 
 -- Q2 returns (continent,country)
-
+SELECT country.name, encompasses.continent
+FROM encompasses
+JOIN country
+ON encompasses.country = country.code
+ORDER BY encompasses.continent, country.name
 ;
 
 -- Q3 returns (organization_name,country_name))
-
+SELECT country.name AS country_name, organization.name AS organization_name
+FROM is_member
+JOIN country 
+ON is_member.country = country.code
+JOIN organization
+ON is_member.organization = organization.abbreviation
+ORDER BY organization.name, country.name
 ;
 
 -- Q4 returns (country,neighbour,length)
