@@ -14,7 +14,7 @@ ORDER BY encompasses.continent, country.name
 ;
 
 -- Q3 returns (organization_name,country_name))
-SELECT country.name AS country_name, organization.name AS organization_name
+SELECT organization.name AS organization_name, country.name AS country_name
 FROM is_member
 JOIN country 
 ON is_member.country = country.code
