@@ -6,7 +6,7 @@ ORDER BY country.population DESC
 ;
 
 -- Q2 returns (continent,country)
-SELECT country.name, encompasses.continent
+SELECT encompasses.continent, country.name
 FROM encompasses
 JOIN country
 ON encompasses.country = country.code
