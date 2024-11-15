@@ -21,12 +21,19 @@ ON is_member.country = country.code
 JOIN organization
 ON is_member.organization = organization.abbreviation
 WHERE type ='member'
-ORDER BY organization.name, country.name
+ORDER BY organization.name, country.name   
 ;
 
 -- Q4 returns (country,neighbour,length)
-
+SELECT c1.name AS country, c2.name AS neighbour, borders.length AS length
+FROM borders
+JOIN country AS c1 ON borders.country1 = c1.code or borders.country2 = c1.code
+JOIN country AS c2 ON borders.country1 = c2.code or borders.country2 = c2.code
+WHERE c1.code <> c2.code 
+ORDER BY country, length DESC, neighbour
 ;
+
+
 
 -- Q5 returns (name,type)
 
