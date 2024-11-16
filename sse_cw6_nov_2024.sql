@@ -33,10 +33,15 @@ WHERE c1.code <> c2.code
 ORDER BY country, length DESC, neighbour
 ;
 
-
-
 -- Q5 returns (name,type)
-
+SELECT name, 'County' AS type
+FROM country
+UNION
+SELECT name, 'PROVINCE' AS type
+FROM province
+UNION
+FROM city
+ORDER BY name, type
 ;
 
 -- Q6 returns (country,population)
