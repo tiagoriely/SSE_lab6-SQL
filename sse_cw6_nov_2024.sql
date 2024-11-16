@@ -71,5 +71,12 @@ ORDER BY country.name
 ;
 
 -- Q8 returns (organization,no_members,population)
-
+SELECT organization.name AS organization, COUNT(is_member.country) AS no_members, SUM(country.population) AS population
+FROM organization
+JOIN is_member ON organization.abbreviation = is_member.organization
+JOIN country ON is_member.country = country.code
+WHERE is_member.type = 'member'
+GROUP BY organization.name
+HAVING COUNT(is_member.country) >= 20
+ORDER BY organization.name
 ;
