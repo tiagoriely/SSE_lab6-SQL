@@ -40,6 +40,7 @@ UNION
 SELECT name, 'PROVINCE' AS type
 FROM province
 UNION
+SELECT name, 'City' AS type
 FROM city
 ORDER BY name, type
 ;
