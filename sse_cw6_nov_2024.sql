@@ -1,12 +1,12 @@
 -- Q1 returns (country,capital,population)
-SELECT country.name, country.capital, country.population
+SELECT country.name AS country, country.capital, country.population
 FROM country
 WHERE country.population > 100000000
 ORDER BY country.population DESC
 ;
 
 -- Q2 returns (continent,country)
-SELECT encompasses.continent, country.name
+SELECT encompasses.continent, country.name AS country
 FROM encompasses
 JOIN country
 ON encompasses.country = country.code
