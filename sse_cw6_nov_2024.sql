@@ -37,7 +37,7 @@ ORDER BY country, length DESC, neighbour
 SELECT name, 'County' AS type
 FROM country
 UNION
-SELECT name, 'PROVINCE' AS type
+SELECT name, 'Province' AS type
 FROM province
 UNION
 SELECT name, 'City' AS type
