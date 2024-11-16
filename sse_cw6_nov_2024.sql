@@ -46,7 +46,15 @@ ORDER BY name, type
 ;
 
 -- Q6 returns (country,population)
-
+SELECT name AS country, population
+FROM country
+WHERE country.code NOT IN
+      (SELECT borders.country1
+      FROM borders
+      UNION
+      SELECT borders.country2
+      FROM borders)
+ORDER BY population DESC, country
 ;
 
 -- Q7 returns (country,no_neighbours,border_length)
