@@ -34,7 +34,7 @@ ORDER BY country, length DESC, neighbour
 ;
 
 -- Q5 returns (name,type)
-SELECT name, 'County' AS type
+SELECT name, 'Country' AS type
 FROM country
 UNION
 SELECT name, 'Province' AS type
