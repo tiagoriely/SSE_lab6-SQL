@@ -58,7 +58,16 @@ ORDER BY population DESC, country
 ;
 
 -- Q7 returns (country,no_neighbours,border_length)
-
+SELECT country.name AS country, COUNT(landBorder.country) AS no_neighbours, SUM(landBorder.length) AS border_length
+FROM
+	(SELECT country1 AS country, country2 AS neighbour, length
+ 	FROM borders
+	UNION ALL
+	SELECT country2 AS country, country1 AS neighbour, length
+	FROM borders) AS landBorder
+JOIN country ON landBorder.country = country.code
+GROUP BY country.name
+ORDER BY country.name
 ;
 
 -- Q8 returns (organization,no_members,population)
